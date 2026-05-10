@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RK Travels - Book Your Dream Vacation</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.navbar { background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%) !important; box-shadow: 0 4px 15px rgba(0,0,0,0.2); padding: 1rem 0; }
+.navbar-brand { font-size: 1.8rem; background: linear-gradient(90deg, #00d4ff, #7c3aed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; letter-spacing: 1px; }
+.hero { height: 85vh; background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(102,126,234,0.4)), url("https://images.unsplash.com/photo-1488646953014-85cb44e25828") center/cover; display: flex; justify-content: center; align-items: center; text-align: center; color: white; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 20% 50%, rgba(102,126,234,0.2), transparent 50%); }
+.hero-box { background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); padding: 50px 60px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 1; animation: slideInDown 0.8s ease; }
+.hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+.hero p { font-size: 1.3rem; margin-bottom: 0; opacity: 0.9; }
+@keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 50px; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); position: relative; display: inline-block; width: 100%; }
+.section-title::after { content: ''; display: block; width: 80px; height: 4px; background: linear-gradient(90deg, #00d4ff, #7c3aed); margin: 15px auto 0; border-radius: 2px; }
+.packages-container { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); padding: 60px 0; margin-top: 50px; border-radius: 20px; }
+.package-card { transition: all 0.4s ease; height: 100%; display: flex; flex-direction: column; }
+.package-card-inner { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.15); display: flex; flex-direction: column; height: 100%; transition: all 0.4s ease; }
+.package-card:hover .package-card-inner { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(102,126,234,0.4); }
+.package-img-wrapper { width: 100%; height: 250px; overflow: hidden; position: relative; }
+.package-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.package-card:hover .package-img-wrapper img { transform: scale(1.1); }
+.package-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(102,126,234,0.5), rgba(118,75,162,0.5)); opacity: 0; transition: opacity 0.3s ease; }
+.package-card:hover .package-overlay { opacity: 1; }
+.package-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+.package-title { font-size: 1.5rem; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+.package-price { font-size: 1.3rem; color: #7c3aed; font-weight: 600; margin-bottom: 15px; }
+.package-desc { color: #666; font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1; }
+.btn-book { background: linear-gradient(90deg, #667eea, #764ba2); border: none; padding: 10px 20px; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.3s ease; align-self: flex-start; }
+.btn-book:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(102,126,234,0.4); background: linear-gradient(90deg, #764ba2, #667eea); }
+.booking-container { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); padding: 60px 0; margin-top: 50px; border-radius: 20px; }
+.booking-form-card { background: white; border-radius: 15px; padding: 35px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.form-group-custom { margin-bottom: 20px; }
+.form-group-custom label { font-weight: 600; color: #1a1a2e; margin-bottom: 8px; display: block; }
+.form-control-custom { border: 2px solid #e0e0e0; border-radius: 8px; padding: 12px 15px; font-size: 1rem; transition: all 0.3s ease; width: 100%; }
+.form-control-custom:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.1); outline: none; }
+.btn-submit { background: linear-gradient(90deg, #667eea, #764ba2); border: none; padding: 14px 30px; border-radius: 8px; color: white; font-weight: 600; font-size: 1.1rem; cursor: pointer; transition: all 0.3s ease; width: 100%; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+.booking-card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease; border-left: 4px solid #667eea; }
+.booking-card:hover { transform: translateX(5px); box-shadow: 0 6px 20px rgba(102,126,234,0.2); }
+.booking-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.booking-destination { font-size: 1.3rem; font-weight: 700; color: #667eea; }
+.booking-name { color: #666; font-size: 0.9rem; margin-top: 5px; }
+.booking-details { color: #888; font-size: 0.85rem; margin-top: 8px; }
+.booking-amount { font-size: 1.2rem; font-weight: 700; color: #764ba2; }
+.booking-actions { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+.btn-details, .btn-cancel { padding: 8px 15px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.3s ease; }
+.btn-details { background: #667eea; color: white; }
+.btn-details:hover { background: #5568d3; transform: translateY(-2px); }
+.btn-cancel { background: #ff6b6b; color: white; }
+.btn-cancel:hover { background: #ff5252; transform: translateY(-2px); }
+.alert-custom { border-radius: 10px; border: none; padding: 20px; margin-bottom: 20px; animation: slideIn 0.4s ease; }
+.alert-success-custom { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); color: #1a1a2e; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+footer { background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 30px; margin-top: 60px; text-align: center; font-weight: 500; }
+.modal-content { border: none; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+.modal-header { background: linear-gradient(90deg, #667eea, #764ba2); border: none; color: white; border-radius: 15px 15px 0 0; }
+.modal-title { font-weight: 700; }
+@media (max-width: 768px) { .hero h1 { font-size: 2rem; } .hero p { font-size: 1rem; } .hero-box { padding: 30px 20px; } .section-title { font-size: 1.8rem; } .package-img-wrapper { height: 200px; } .booking-card-header { flex-direction: column; align-items: flex-start; } .booking-actions { width: 100%; } .btn-details, .btn-cancel { flex: 1; } }
+@media (max-width: 480px) { .hero h1 { font-size: 1.5rem; } .package-img-wrapper { height: 180px; } .packages-container, .booking-container { padding: 30px 0; } }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-dark navbar-expand-lg">
+<div class="container">
+<a class="navbar-brand"><i class="fas fa-plane"></i> RK Travels</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#packages">Packages</a></li>
+<li class="nav-item"><a class="nav-link" href="#booking">Booking</a></li>
+<li class="nav-item"><button class="btn btn-outline-light ms-2" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-sign-in-alt"></i> Login</button></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-box">
+<h1><i class="fas fa-map-marked-alt"></i> Plan Your Dream Vacation</h1>
+<p>Discover Stunning Destinations & Book Your Perfect Trip</p>
+</div>
+</section>
+
+<div class="container mt-5 packages-container" id="packages">
+<div class="container">
+<h2 class="section-title"><i class="fas fa-suitcase-rolling"></i> Tour Packages</h2>
+<div class="row g-4">
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Ooty.jpg" alt="Ooty"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-mountain"></i> Ooty</h4><p class="package-desc">Experience the enchanting Queen of Hill Stations with lush tea gardens and serene landscapes.</p><p class="package-price">₹4,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Ooty', 4999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Kerala.jpg" alt="Kerala"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-water"></i> Kerala</h4><p class="package-desc">Discover the backwaters, beaches, and tropical beauty of God's Own Country.</p><p class="package-price">₹8,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Kerala', 8999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Coonoor.jpg" alt="Coonoor"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-leaf"></i> Coonoor</h4><p class="package-desc">Explore the misty hills, trekking trails, and breathtaking viewpoints of this hidden gem.</p><p class="package-price">₹4,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Coonoor', 4999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Kodai.jpg" alt="Kodaikanal"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-spa"></i> Kodaikanal</h4><p class="package-desc">Perfect for nature lovers with pristine lakes, valleys, and pleasant weather throughout the year.</p><p class="package-price">₹5,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Kodaikanal', 5999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/KolliHills.jpg" alt="Kolli Hills"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-hiking"></i> Kolli Hills</h4><p class="package-desc">Adventure awaits with scenic trails, waterfalls, and the stunning backdrop of rolling hills.</p><p class="package-price">₹2,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Kolli Hills', 2999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Kotagiri.jpg" alt="Kotagiri"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-flower"></i> Kotagiri</h4><p class="package-desc">A serene hill station with verdant forests, winding roads, and peaceful surroundings.</p><p class="package-price">₹4,444 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Kotagiri', 4444)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Masinagudi.jpg" alt="Masinagudi"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-deer"></i> Masinagudi</h4><p class="package-desc">Wildlife enthusiasts' paradise with diverse flora and fauna in the heart of nature.</p><p class="package-price">₹5,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Masinagudi', 5999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Vagamon.jpg" alt="Vagamon"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-wind"></i> Vagamon</h4><p class="package-desc">Scenic hill station with pleasant climate, tea plantations, and sprawling meadows.</p><p class="package-price">₹3,333 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Vagamon', 3333)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+<div class="col-lg-4 col-md-6 col-sm-12 package-card"><div class="package-card-inner"><div class="package-img-wrapper"><img src="images/Goa.jpg" alt="Goa"><div class="package-overlay"></div></div><div class="package-body"><h4 class="package-title"><i class="fas fa-umbrella-beach"></i> Goa</h4><p class="package-desc">Sun, sand, and sea await! Experience the vibrant beaches and rich cultural heritage of Goa.</p><p class="package-price">₹6,999 <span style="font-size: 0.8rem; color: #999;">/ person</span></p><button class="btn btn-book" onclick="choosePackage('Goa', 6999)"><i class="fas fa-calendar-check"></i> Book Now</button></div></div></div>
+</div>
+</div>
+</div>
+
+<div class="container mt-5 booking-container" id="booking">
+<div class="container">
+<h2 class="section-title"><i class="fas fa-ticket-alt"></i> Book Your Trip</h2>
+<div class="row justify-content-center">
+<div class="col-lg-8">
+<div class="booking-form-card">
+<form onsubmit="return bookTrip(event)">
+<div class="row">
+<div class="col-md-6"><div class="form-group-custom"><label for="name"><i class="fas fa-user"></i> Full Name *</label><input id="name" required class="form-control-custom" placeholder="Enter your full name"></div></div>
+<div class="col-md-6"><div class="form-group-custom"><label for="persons"><i class="fas fa-users"></i> Number of Persons *</label><input id="persons" required type="number" min="1" class="form-control-custom" placeholder="Number of travelers"></div></div>
+</div>
+<div class="row">
+<div class="col-md-6"><div class="form-group-custom"><label for="destination"><i class="fas fa-map-marker-alt"></i> Destination *</label><select id="destination" required class="form-control-custom" onchange="updateTotalAmount()"><option value="">-- Select Destination --</option><option value="Ooty">Ooty (₹4,999)</option><option value="Kerala">Kerala (₹8,999)</option><option value="Coonoor">Coonoor (₹4,999)</option><option value="Kodaikanal">Kodaikanal (₹5,999)</option><option value="Kolli Hills">Kolli Hills (₹2,999)</option><option value="Kotagiri">Kotagiri (₹4,444)</option><option value="Masinagudi">Masinagudi (₹5,999)</option><option value="Vagamon">Vagamon (₹3,333)</option><option value="Goa">Goa (₹6,999)</option></select></div></div>
+<div class="col-md-6"><div class="form-group-custom"><label for="travelDate"><i class="fas fa-calendar-alt"></i> Travel Date *</label><input id="travelDate" required type="date" class="form-control-custom" onchange="updateTotalAmount()"></div></div>
+</div>
+<div class="form-group-custom"><label for="email"><i class="fas fa-envelope"></i> Email Address *</label><input id="email" required type="email" class="form-control-custom" placeholder="your.email@example.com"></div>
+<div class="form-group-custom"><label for="phone"><i class="fas fa-phone"></i> Phone Number *</label><input id="phone" required type="tel" class="form-control-custom" placeholder="Your contact number"></div>
+<div class="form-group-custom"><label><i class="fas fa-indian-rupee-sign"></i> Total Amount</label><div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 2px solid #667eea;"><h4 id="totalAmount" style="color: #667eea; margin: 0;">₹0</h4></div></div>
+<button type="submit" class="btn-submit"><i class="fas fa-credit-card"></i> Proceed to Payment</button>
+</form>
+</div>
+<div id="summary" class="mt-4"></div>
+</div>
+</div>
+<hr style="border-color: rgba(255,255,255,0.2); margin: 50px 0;">
+<h2 class="section-title mt-5"><i class="fas fa-history"></i> Your Booking History</h2>
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-10">
+<button id="toggleHistoryBtn" class="btn-submit" style="margin-bottom: 20px; width: auto;" onclick="toggleHistory()"><i class="fas fa-chevron-down"></i> Show History</button>
+<div id="history" style="display: none;"><div style="text-align: center; color: white; padding: 40px;"><p style="font-size: 1.1rem;"><i class="fas fa-inbox"></i> No bookings yet. Start exploring our packages!</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="loginModal"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="fas fa-sign-in-alt"></i> User Login</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="form-group-custom"><label for="user"><i class="fas fa-user"></i> Username</label><input id="user" class="form-control-custom" placeholder="Enter username"></div><div class="form-group-custom"><label for="pass"><i class="fas fa-lock"></i> Password</label><input id="pass" type="password" class="form-control-custom" placeholder="Enter password"></div></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-primary" onclick="login()"><i class="fas fa-sign-in-alt"></i> Login</button></div></div></div></div>
+
+<div class="modal fade" id="payModal"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="fas fa-credit-card"></i> Payment Gateway</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="form-group-custom"><label for="payment"><i class="fas fa-wallet"></i> Select Payment Method</label><select id="payment" class="form-control-custom"><option value="upi">UPI</option><option value="card">Credit/Debit Card</option><option value="netbanking">Net Banking</option><option value="wallet">Digital Wallet</option></select></div><p style="color: #666; font-size: 0.9rem; margin-top: 15px;"><i class="fas fa-info-circle"></i> This is a demo payment gateway.</p></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-success" onclick="confirmPayment()"><i class="fas fa-check-circle"></i> Confirm Payment</button></div></div></div></div>
+
+<div class="modal fade" id="detailsModal"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="fas fa-info-circle"></i> Booking Details</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body" id="detailsContent"></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div></div></div></div>
+
+<footer><p><i class="fas fa-copyright"></i> 2026 RK Travels - Your trusted travel companion for unforgettable journeys | <i class="fas fa-mobile-alt"></i> Contact: +91-XXXXXXXXXX | <i class="fas fa-envelope"></i> Email: info@rktravels.com</p></footer>
+
+<script>
+const packagePrices = { 'Ooty': 4999, 'Kerala': 8999, 'Coonoor': 4999, 'Kodaikanal': 5999, 'Kolli Hills': 2999, 'Kotagiri': 4444, 'Masinagudi': 5999, 'Vagamon': 3333, 'Goa': 6999 };
+let currentBooking = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('travelDate').setAttribute('min', today);
+  updateHistoryContent();
+});
+
+function updateTotalAmount() {
+  const persons = parseInt(document.getElementById('persons').value) || 0;
+  const destination = document.getElementById('destination').value;
+  const price = packagePrices[destination] || 0;
+  const total = persons * price;
+  document.getElementById('totalAmount').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+function choosePackage(place, price) {
+  document.getElementById('destination').value = place;
+  updateTotalAmount();
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function bookTrip(event) {
+  event.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const persons = parseInt(document.getElementById('persons').value);
+  const destination = document.getElementById('destination').value;
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const travelDate = document.getElementById('travelDate').value;
+  
+  if (!name || !persons || !destination || !email || !phone || !travelDate) {
+    alert('Please fill in all fields');
+    return false;
+  }
+  if (persons <= 0) {
+    alert('Number of persons must be greater than 0');
+    return false;
+  }
+  
+  const selectedDate = new Date(travelDate);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (selectedDate < today) {
+    alert('Please select a future date');
+    return false;
+  }
+  
+  const price = packagePrices[destination];
+  const total = persons * price;
+  
+  currentBooking = {
+    id: Date.now(),
+    name, persons, destination, email, phone, travelDate, amount: total,
+    bookingDate: new Date().toLocaleDateString('en-IN'),
+    status: 'Confirmed'
+  };
+  
+  new bootstrap.Modal(document.getElementById('payModal')).show();
+  return false;
+}
+
+function confirmPayment() {
+  const paymentMethod = document.getElementById('payment').value;
+  if (!currentBooking) {
+    alert('Booking data not found');
+    return;
+  }
+  
+  const payModal = bootstrap.Modal.getInstance(document.getElementById('payModal'));
+  payModal.hide();
+  
+  if (paymentMethod === 'upi') {
+    alert('UPI Payment Successful! ✓\n\nTransaction ID: ' + Date.now() + '\nAmount: ₹' + currentBooking.amount);
+  } else {
+    alert('Processing payment of ₹' + currentBooking.amount + ' via ' + paymentMethod.toUpperCase());
+  }
+  
+  let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+  bookings.push(currentBooking);
+  localStorage.setItem('bookings', JSON.stringify(bookings));
+  
+  const summaryDiv = document.getElementById('summary');
+  summaryDiv.innerHTML = '<div class="alert alert-success-custom alert-custom"><h4>Booking Confirmed!</h4><p><strong>Booking ID:</strong> #' + currentBooking.id + '</p><p><strong>Name:</strong> ' + currentBooking.name + '</p><p><strong>Destination:</strong> ' + currentBooking.destination + '</p><p><strong>Travel Date:</strong> ' + currentBooking.travelDate + '</p><p><strong>Persons:</strong> ' + currentBooking.persons + '</p><p><strong>Total Amount:</strong> ₹' + currentBooking.amount + '</p></div>';
+  
+  document.querySelector('form').reset();
+  document.getElementById('totalAmount').textContent = '₹0';
+  
+  updateHistoryContent();
+  document.getElementById('history').style.display = 'block';
+  document.getElementById('toggleHistoryBtn').innerHTML = '<i class="fas fa-chevron-up"></i> Hide History';
+  
+  setTimeout(() => {
+    document.getElementById('history').scrollIntoView({ behavior: 'smooth' });
+  }, 500);
+}
+
+let historyVisible = false;
+
+function toggleHistory() {
+  const historyDiv = document.getElementById('history');
+  const toggleBtn = document.getElementById('toggleHistoryBtn');
+  
+  historyVisible = !historyVisible;
+  
+  if (historyVisible) {
+    updateHistoryContent();
+    historyDiv.style.display = 'block';
+    toggleBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Hide History';
+  } else {
+    historyDiv.style.display = 'none';
+    toggleBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Show History';
+  }
+}
+
+function updateHistoryContent() {
+  const historyDiv = document.getElementById('history');
+  const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+  
+  if (bookings.length === 0) {
+    historyDiv.innerHTML = '<div style="text-align: center; color: white; padding: 40px;"><p style="font-size: 1.1rem;"><i class="fas fa-inbox"></i> No bookings found</p></div>';
+    return;
+  }
+  
+  let html = '<div class="row">';
+  bookings.forEach(booking => {
+    html += '<div class="col-lg-6"><div class="booking-card"><div class="booking-card-header"><div><div class="booking-destination">' + booking.destination + '</div><div class="booking-name">' + booking.name + '</div></div><div style="text-align: right;"><div class="booking-amount">₹' + booking.amount.toLocaleString('en-IN') + '</div><div style="font-size: 0.8rem; color: #999; margin-top: 5px;">ID: #' + booking.id + '</div></div></div><div class="booking-details"><p><strong>Persons:</strong> ' + booking.persons + '</p><p><strong>Travel Date:</strong> ' + booking.travelDate + '</p><p><strong>Status:</strong> ' + booking.status + '</p></div><div class="booking-actions"><button class="btn-details" onclick="viewDetails(' + booking.id + ')">View Details</button><button class="btn-cancel" onclick="cancelBooking(' + booking.id + ')">Cancel Booking</button></div></div></div>';
+  });
+  html += '</div>';
+  historyDiv.innerHTML = html;
+}
+
+function viewDetails(bookingId) {
+  const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+  const booking = bookings.find(b => b.id === bookingId);
+  if (!booking) return;
+  
+  const refundStatus = calculateRefund(booking.travelDate);
+  let detailsHtml = '<div><div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;"><h5>Trip Details</h5><p><strong>Destination:</strong> ' + booking.destination + '</p><p><strong>Travel Date:</strong> ' + booking.travelDate + '</p><p><strong>Travelers:</strong> ' + booking.persons + '</p><p><strong>Amount Per Person:</strong> ' + (booking.amount / booking.persons) + '</p><p><strong>Total Amount:</strong> ' + booking.amount + '</p></div>';
+  detailsHtml += '<div style="background: ' + (refundStatus.eligible ? '#d4edda' : '#f8d7da') + '; padding: 20px; border-radius: 10px;"><h5>' + (refundStatus.eligible ? 'Eligible for Refund' : 'No Refund Available') + '</h5><p><strong>Days Remaining:</strong> ' + refundStatus.daysRemaining + ' days</p></div></div>';
+  
+  document.getElementById('detailsContent').innerHTML = detailsHtml;
+  new bootstrap.Modal(document.getElementById('detailsModal')).show();
+}
+
+function calculateRefund(travelDate) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const travel = new Date(travelDate);
+  travel.setHours(0, 0, 0, 0);
+  const daysRemaining = Math.ceil((travel - today) / (1000 * 60 * 60 * 24));
+  return { eligible: daysRemaining > 10, daysRemaining };
+}
+
+function cancelBooking(bookingId) {
+  const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+  const booking = bookings.find(b => b.id === bookingId);
+  if (!booking) return;
+  
+  const refundStatus = calculateRefund(booking.travelDate);
+  
+  if (!confirm('Are you sure you want to cancel this booking?')) return;
+  
+  const idx = bookings.findIndex(b => b.id === bookingId);
+  if (idx !== -1) {
+    bookings.splice(idx, 1);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+  }
+  
+  if (refundStatus.eligible) {
+    alert('Cancelled Successfully. Refund will be processed.');
+  } else {
+    alert('Cancelled. No Refund Available.');
+  }
+  
+  updateHistoryContent();
+}
+
+function login() {
+  const username = document.getElementById('user').value.trim();
+  if (username.length < 3) {
+    alert('Username must be at least 3 characters');
+    return;
+  }
+  alert('Welcome ' + username + '!');
+  bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  document.getElementById('user').value = '';
+  document.getElementById('pass').value = '';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
